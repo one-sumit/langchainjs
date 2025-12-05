@@ -7,7 +7,7 @@ import { toJsonSchema } from "@langchain/core/utils/json_schema";
 import { ChatBedrockConverseToolType, BedrockToolChoice } from "../types.js";
 
 export function isBedrockTool(tool: unknown): tool is BedrockTool {
-  if (typeof tool === "object" && tool && "toolSpec" in tool) {
+  if (typeof tool === "object" && tool && ("toolSpec" in tool || "systemTool" in tool)) {
     return true;
   }
   return false;
